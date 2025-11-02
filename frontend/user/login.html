@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>🗳️ E-Voting System</h1>
+        <p>Secure Blockchain-Based Voting</p>
+      </div>
+      
+      <div class="auth-body">
+        <div id="alertContainer"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" class="form-input" placeholder="Enter your username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+          </div>
+
+          <div class="form-group">
+            <label for="aadhar">Aadhar Number</label>
+            <input type="text" id="aadhar" class="form-input" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <span>🔐 Login & Send OTP</span>
+          </button>
+        </form>
+
+        <!-- OTP Verification Form (Hidden Initially) -->
+        <form id="otpForm" class="hidden">
+          <div class="form-group">
+            <label for="otp">Enter OTP</label>
+            <input type="text" id="otp" class="form-input" placeholder="Enter 6-digit OTP" maxlength="6" required>
+            <p style="font-size: 12px; color: #6b7280; margin-top: 8px;">
+              OTP has been sent to your email
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-success" id="verifyBtn" style="flex: 1;">
+              <span>✅ Verify OTP</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="resendBtn">
+              <span>🔄 Resend</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-outline mt-20" id="backBtn" style="width: 100%;">
+            ← Back to Login
+          </button>
+        </form>
+
+        <!-- Register Link -->
+        <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+          <p style="font-size: 14px; color: #6b7280;">
+            Don't have an account? 
+            <a href="#" id="registerLink" style="color: #667eea; font-weight: 600; text-decoration: none;">Register here</a>
+          </p>
+          <p style="font-size: 14px; color: #6b7280; margin-top: 10px;">
+            <a href="/admin" style="color: #667eea; font-weight: 600; text-decoration: none;">Admin Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Register New Voter</h2>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" class="form-input" placeholder="Choose a username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Choose a password (min 6 chars)" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regAadhar">Aadhar Number</label>
+          <input type="text" id="regAadhar" class="form-input" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="Enter your email" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="registerBtn">
+          <span>📝 Register</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/user.js"></script>
+</body>
+</html>

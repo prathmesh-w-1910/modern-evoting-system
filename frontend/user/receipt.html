@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote Receipt - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    @media print {
+      .no-print {
+        display: none;
+      }
+      body {
+        background: white;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar no-print">
+      <div class="navbar-content">
+        <div class="navbar-brand">🗳️ E-Voting System</div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">
+            🖨️ Print Receipt
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">
+            📊 View Results
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="logout()">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="receipt">
+        <div class="receipt-header">
+          <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+          <h1 class="receipt-title">Vote Successfully Recorded</h1>
+          <p style="color: #6b7280; font-size: 14px;">
+            Your vote has been securely recorded on the blockchain
+          </p>
+        </div>
+
+        <div id="receiptContent">
+          <div class="spinner"></div>
+          <p class="text-center" style="color: #6b7280; margin-top: 10px;">
+            Loading receipt details...
+          </p>
+        </div>
+
+        <div id="receiptDetails" class="hidden">
+          <div class="receipt-item">
+            <span class="receipt-label">Voter ID:</span>
+            <span class="receipt-value" id="voterId"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Voter Name:</span>
+            <span class="receipt-value" id="voterName"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Transaction Hash:</span>
+            <span class="receipt-value" id="txHash" style="font-family: monospace; font-size: 12px;"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Block Number:</span>
+            <span class="receipt-value" id="blockNumber"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Gas Used:</span>
+            <span class="receipt-value" id="gasUsed"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Timestamp:</span>
+            <span class="receipt-value" id="timestamp"></span>
+          </div>
+
+          <div class="receipt-item">
+            <span class="receipt-label">Wallet Address:</span>
+            <span class="receipt-value" id="walletAddress" style="font-family: monospace; font-size: 12px;"></span>
+          </div>
+
+          <div class="receipt-item" style="border-bottom: none;">
+            <span class="receipt-label">Status:</span>
+            <span class="receipt-value">
+              <span class="badge badge-success">✅ Confirmed</span>
+            </span>
+          </div>
+
+          <div class="receipt-success">
+            🎉 Thank you for participating in this election!
+          </div>
+
+          <div style="margin-top: 25px; padding-top: 25px; border-top: 2px dashed var(--border-color); text-align: center;">
+            <p style="font-size: 12px; color: #6b7280; line-height: 1.6;">
+              This receipt confirms that your vote has been recorded on the Ethereum blockchain.
+              The transaction is immutable and cannot be altered.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.removeItem('userToken');
+      localStorage.removeItem('voteReceipt');
+      window.location.href = '/';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const token = localStorage.getItem('userToken');
+      const receiptData = localStorage.getItem('voteReceipt');
+
+      if (!token || !receiptData) {
+        window.location.href = '/';
+        return;
+      }
+
+      try {
+        const receipt = JSON.parse(receiptData);
+        
+        document.getElementById('receiptContent').classList.add('hidden');
+        document.getElementById('receiptDetails').classList.remove('hidden');
+
+        // Fetch user data
+        const response = await fetch('http://localhost:5000/api/auth/user', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        const userData = await response.json();
+
+        if (userData.success) {
+          document.getElementById('voterId').textContent = userData.data.id.substring(0, 8).toUpperCase();
+          document.getElementById('voterName').textContent = userData.data.username;
+        }
+
+        document.getElementById('txHash').textContent = receipt.transactionHash;
+        document.getElementById('blockNumber').textContent = receipt.blockNumber || 'Pending';
+        document.getElementById('gasUsed').textContent = receipt.gasUsed || 'N/A';
+        document.getElementById('timestamp').textContent = new Date(receipt.timestamp).toLocaleString();
+        document.getElementById('walletAddress').textContent = receipt.walletAddress || 'N/A';
+
+      } catch (error) {
+        console.error('Error loading receipt:', error);
+        alert('Failed to load receipt details');
+      }
+    });
+  </script>
+</body>
+</html>

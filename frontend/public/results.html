@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Election Results - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">📊 Election Results</div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary btn-sm" onclick="location.reload()">
+            🔄 Refresh Results
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">
+            🏠 Home
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div id="alertContainer" style="margin-top: 20px;"></div>
+
+      <!-- Results Summary Card -->
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title">Election Summary</h2>
+          <div class="badge badge-info" id="electionStatusBadge">Loading...</div>
+        </div>
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">🗳️</div>
+              <div class="stat-details">
+                <h3 id="totalVotes">0</h3>
+                <p>Total Votes Cast</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon success">🎯</div>
+              <div class="stat-details">
+                <h3 id="totalCandidates">0</h3>
+                <p>Candidates</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon info">👑</div>
+              <div class="stat-details">
+                <h3 id="leadingCandidate">-</h3>
+                <p>Leading Candidate</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon warning">📈</div>
+              <div class="stat-details">
+                <h3 id="turnoutPercent">0%</h3>
+                <p>Voter Turnout</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Visualization -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Vote Distribution</h2>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="resultsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Results Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Detailed Results</h2>
+        </div>
+        <div class="card-body">
+          <div id="resultsTable">
+            <div class="spinner"></div>
+            <p class="text-center" style="color: #6b7280; margin-top: 10px;">
+              Loading results...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidates Grid -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Candidates Overview</h2>
+        </div>
+        <div id="candidatesGrid" class="candidates-grid" style="padding: 20px;">
+          <!-- Candidates will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/results.js"></script>
+</body>
+</html>

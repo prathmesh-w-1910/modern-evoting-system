@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voter Dashboard - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">🗳️ E-Voting System</div>
+        <div class="navbar-user">
+          <div class="wallet-badge" id="walletStatus">
+            <span>🔌 Not Connected</span>
+          </div>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div>
+              <div style="font-weight: 600; font-size: 14px;" id="userName">Loading...</div>
+              <div style="font-size: 12px; color: #6b7280;">Voter</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" id="logoutBtn">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div id="alertContainer" style="margin-top: 20px;"></div>
+
+      <!-- Voting Status Card -->
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title">Voting Status</h2>
+          <div class="badge badge-info" id="electionStatusBadge">Checking...</div>
+        </div>
+        <div class="card-body">
+          <div id="votingStatusContent">
+            <div class="spinner"></div>
+            <p class="text-center" style="color: #6b7280; margin-top: 10px;">Loading voting status...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wallet Connection Section -->
+      <div id="walletSection" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Connect Your Wallet</h2>
+          <span>🔐</span>
+        </div>
+        <div class="card-body">
+          <p style="color: #6b7280; margin-bottom: 20px;">
+            Connect your MetaMask wallet to participate in the election. Make sure you have MetaMask installed in your browser.
+          </p>
+          <button class="btn btn-primary" id="connectWalletBtn">
+            🦊 Connect MetaMask Wallet
+          </button>
+        </div>
+      </div>
+
+      <!-- Candidates Section -->
+      <div id="candidatesSection" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Select Your Candidate</h2>
+            <span id="candidateCount">0 Candidates</span>
+          </div>
+        </div>
+
+        <div id="candidatesGrid" class="candidates-grid">
+          <!-- Candidates will be loaded here -->
+        </div>
+
+        <div class="card" style="margin-top: 30px;">
+          <div class="card-body">
+            <div id="selectedCandidateInfo" class="hidden">
+              <h3 style="margin-bottom: 15px; color: var(--dark-color);">
+                Selected Candidate: <span id="selectedCandidateName" style="color: var(--primary-color);"></span>
+              </h3>
+              <button class="btn btn-success" id="castVoteBtn">
+                ✅ Cast Your Vote
+              </button>
+            </div>
+            <div id="noSelectionMsg" class="text-center" style="color: #6b7280; padding: 20px;">
+              Please select a candidate to vote
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Already Voted Message -->
+      <div id="alreadyVotedSection" class="hidden">
+        <div class="card">
+          <div class="card-body text-center">
+            <div style="font-size: 64px; margin-bottom: 20px;">✅</div>
+            <h2 style="color: var(--success-color); margin-bottom: 15px;">
+              You Have Successfully Voted!
+            </h2>
+            <p style="color: #6b7280; font-size: 16px; margin-bottom: 25px;">
+              Thank you for participating in this election. Your vote has been recorded on the blockchain.
+            </p>
+            <a href="/results" class="btn btn-primary">
+              📊 View Results
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Election Not Active Message -->
+      <div id="electionInactiveSection" class="hidden">
+        <div class="card">
+          <div class="card-body text-center">
+            <div style="font-size: 64px; margin-bottom: 20px;">⏸️</div>
+            <h2 style="color: var(--warning-color); margin-bottom: 15px;">
+              Election Not Active
+            </h2>
+            <p style="color: #6b7280; font-size: 16px;">
+              The election is currently not active. Please check back later.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vote Confirmation Modal -->
+  <div id="voteModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚠️ Confirm Your Vote</h2>
+        <button class="modal-close" id="closeVoteModal">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="alert alert-warning">
+          <strong>Important:</strong> Once you cast your vote, it cannot be changed. Please verify your selection.
+        </div>
+
+        <div style="background: #f9fafb; padding: 20px; border-radius: 10px; margin: 20px 0;">
+          <h3 style="margin-bottom: 10px; color: var(--dark-color);">You are voting for:</h3>
+          <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px;">
+            <img id="modalCandidateImage" src="" alt="" style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+            <div>
+              <h2 id="modalCandidateName" style="color: var(--primary-color); margin-bottom: 5px;"></h2>
+              <p id="modalCandidateParty" style="color: #6b7280; font-size: 14px;"></p>
+            </div>
+          </div>
+        </div>
+
+        <p style="color: #6b7280; font-size: 14px; line-height: 1.6;">
+          By clicking "Confirm Vote", you agree that this is your final choice. The transaction will be processed through MetaMask and recorded on the blockchain.
+        </p>
+
+        <div style="display: flex; gap: 10px; margin-top: 25px;">
+          <button class="btn btn-success" id="confirmVoteBtn" style="flex: 1;">
+            ✅ Confirm Vote
+          </button>
+          <button class="btn btn-secondary" id="cancelVoteBtn" style="flex: 1;">
+            ❌ Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Modal -->
+  <div id="loadingModal" class="modal">
+    <div class="modal-content text-center" style="max-width: 400px;">
+      <div class="spinner" style="margin: 30px auto;"></div>
+      <h3 id="loadingMessage" style="color: var(--primary-color); margin-bottom: 10px;">
+        Processing your vote...
+      </h3>
+      <p style="color: #6b7280; font-size: 14px;">
+        Please confirm the transaction in MetaMask and wait for blockchain confirmation.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+  <script src="../js/user.js"></script>
+  <script>
+    // Check authentication on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('userToken');
+      if (!token) {
+        window.location.href = '/';
+      } else {
+        initDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
