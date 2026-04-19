@@ -200,6 +200,14 @@ Before pushing this repo:
 - Add screenshots or a short demo GIF to this README
 - Deploy frontend and backend separately for production readiness
 
+## Ownership And Copyright
+
+This project was independently built by the repository author(s) and is shared on GitHub for portfolio, academic, and demonstration purposes.
+
+All source code, assets, and project materials are copyright protected. All rights are reserved.
+
+You may view this repository for learning and evaluation, but you should not copy, reuse, redistribute, modify, or deploy this project in full or in part without explicit permission from the author(s).
+
 ## Author Note
 
 Built as a modern academic/project-demo take on secure digital voting, combining usability, auditability, and a more presentation-ready public interface than a typical blockchain prototype.
