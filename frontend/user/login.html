@@ -8,16 +8,29 @@
 </head>
 <body>
   <div class="auth-container">
+    <div class="auth-showcase">
+      <div class="auth-showcase-badge">National eVoting Suite</div>
+      <h2>Trusted Digital Ballot Experience</h2>
+      <p>Secure identity checks, transparent blockchain records, and clear voter guidance in one unified interface.</p>
+      <ul>
+        <li>Face + liveness verification before OTP</li>
+        <li>Election roll eligibility controls</li>
+        <li>Public transparency pages and live status</li>
+      </ul>
+    </div>
+
     <div class="auth-card">
       <div class="auth-header">
-        <h1>🗳️ E-Voting System</h1>
+        <h1>E-Voting System</h1>
         <p>Secure Blockchain-Based Voting</p>
+        <button class="btn btn-secondary btn-sm accessibility-toggle" style="margin-top: 12px;">
+          A+ Accessibility
+        </button>
       </div>
-      
+
       <div class="auth-body">
         <div id="alertContainer"></div>
 
-        <!-- Login Form -->
         <form id="loginForm">
           <div class="form-group">
             <label for="username">Username</label>
@@ -29,95 +42,209 @@
             <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
           </div>
 
-          <div class="form-group">
-            <label for="aadhar">Aadhar Number</label>
-            <input type="text" id="aadhar" class="form-input" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
-          </div>
-
           <button type="submit" class="btn btn-primary" id="loginBtn">
-            <span>🔐 Login & Send OTP</span>
+            <span>Login & Continue</span>
           </button>
         </form>
 
-        <!-- OTP Verification Form (Hidden Initially) -->
+        <form id="faceForm" class="hidden">
+          <div class="form-group">
+            <label>Face + Liveness Verification</label>
+            <p class="helper-text" style="margin-bottom: 10px;">Keep your face in frame and follow the movement prompts.</p>
+            <video id="faceLoginVideo" autoplay playsinline muted class="form-input camera-frame" style="height: 220px; background: #111; object-fit: cover;"></video>
+            <canvas id="faceLoginCanvas" width="320" height="240" class="hidden"></canvas>
+          </div>
+
+          <div class="auth-actions" style="margin-bottom: 12px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="startFaceLoginBtn">Start Camera</button>
+            <button type="button" class="btn btn-primary btn-sm" id="captureFaceStepBtn">Capture Step</button>
+          </div>
+
+          <p id="faceStepHint" class="helper-text" style="margin-bottom: 12px;">Step 1/3: Look straight</p>
+
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-success" id="submitFaceBtn" style="flex: 1;">
+              <span>Verify Face & Send OTP</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="backToLoginFromFaceBtn" style="flex: 1;">
+              Back
+            </button>
+          </div>
+        </form>
+
         <form id="otpForm" class="hidden">
           <div class="form-group">
             <label for="otp">Enter OTP</label>
             <input type="text" id="otp" class="form-input" placeholder="Enter 6-digit OTP" maxlength="6" required>
-            <p style="font-size: 12px; color: #6b7280; margin-top: 8px;">
-              OTP has been sent to your email
-            </p>
+            <p class="helper-text" style="margin-top: 8px;">OTP has been sent to your email</p>
           </div>
 
-          <div style="display: flex; gap: 10px;">
+          <div class="auth-actions">
             <button type="submit" class="btn btn-success" id="verifyBtn" style="flex: 1;">
-              <span>✅ Verify OTP</span>
+              <span>Verify OTP</span>
             </button>
             <button type="button" class="btn btn-secondary" id="resendBtn">
-              <span>🔄 Resend</span>
+              <span>Resend</span>
             </button>
           </div>
 
-          <button type="button" class="btn btn-outline mt-20" id="backBtn" style="width: 100%;">
-            ← Back to Login
-          </button>
+          <button type="button" class="btn btn-outline mt-20" id="backBtn" style="width: 100%;">Back to Login</button>
         </form>
 
-        <!-- Register Link -->
-        <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
-          <p style="font-size: 14px; color: #6b7280;">
-            Don't have an account? 
-            <a href="#" id="registerLink" style="color: #667eea; font-weight: 600; text-decoration: none;">Register here</a>
+        <div class="auth-footer">
+          <p class="auth-footer-text">
+            Don't have an account?
+            <a href="#" id="registerLink" class="auth-footer-link">Register here</a>
           </p>
-          <p style="font-size: 14px; color: #6b7280; margin-top: 10px;">
-            <a href="/admin" style="color: #667eea; font-weight: 600; text-decoration: none;">Admin Login</a>
+          <p class="auth-footer-text" style="margin-top: 10px;">
+            <a href="/admin" class="auth-footer-link">Admin Login</a>
           </p>
+          <div class="public-links-wrap">
+            <div class="public-links-title">Public Pages (No Login Required)</div>
+            <div class="quick-links-grid">
+              <a class="btn btn-secondary btn-sm" href="/candidates">Candidates</a>
+              <a class="btn btn-secondary btn-sm" href="/live-results">Live Count</a>
+              <a class="btn btn-secondary btn-sm" href="/results">Results</a>
+              <a class="btn btn-secondary btn-sm" href="/demo">Demo</a>
+              <a class="btn btn-secondary btn-sm" href="/compliance">Compliance</a>
+              <a class="btn btn-secondary btn-sm" href="/zkp">ZKP</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Registration Modal -->
   <div id="registerModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
         <h2>Register New Voter</h2>
         <button class="modal-close" id="closeModal">&times;</button>
       </div>
-      
-      <form id="registerForm">
-        <div class="form-group">
-          <label for="regUsername">Username</label>
-          <input type="text" id="regUsername" class="form-input" placeholder="Choose a username" required>
+
+      <form id="registerForm" class="register-wizard">
+        <div id="registerStepIndicator" class="step-indicator">Step 1 of 3: Identity Details</div>
+
+        <div class="reg-step reg-step-1 reg-step-card">
+          <div class="form-group">
+            <label for="regUsername">Username</label>
+            <input type="text" id="regUsername" class="form-input" placeholder="Choose a username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Choose a password (min 6 chars)" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regAadhar">Aadhar Number</label>
+            <input type="text" id="regAadhar" class="form-input" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regVoterId">Voter ID (EPIC)</label>
+            <input type="text" id="regVoterId" class="form-input" placeholder="Enter voter ID from electoral roll" required>
+            <p class="helper-text" style="margin-top: 6px;">Only voters present in the Election Commission voter roll can register and vote.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regAge">Age (18+)</label>
+            <input type="number" id="regAge" class="form-input" min="18" max="120" placeholder="Enter age" required>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" class="form-input" placeholder="Choose a password (min 6 chars)" required>
+        <div class="reg-step reg-step-2 reg-step-card hidden">
+          <div class="form-group">
+            <label for="regAddressLine1">Address Line 1</label>
+            <input type="text" id="regAddressLine1" class="form-input" placeholder="House/Flat, Street, Locality" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regAddressLine2">Address Line 2 (Optional)</label>
+            <input type="text" id="regAddressLine2" class="form-input" placeholder="Area, Village, Ward">
+          </div>
+
+          <div class="form-group">
+            <label for="regLandmark">Landmark (Optional)</label>
+            <input type="text" id="regLandmark" class="form-input" placeholder="Nearby landmark">
+          </div>
+
+          <div class="form-group">
+            <label for="regCity">City / Town</label>
+            <input type="text" id="regCity" class="form-input" placeholder="Enter city or town" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regDistrict">District</label>
+            <input type="text" id="regDistrict" class="form-input" placeholder="Enter district" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regState">State / UT (India)</label>
+            <select id="regState" class="form-input" required>
+              <option value="">Select State / UT</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+              <option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
+              <option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+              <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+              <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+              <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+              <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+              <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
+              <option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option>
+              <option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="regPincode">Pincode</label>
+            <input type="text" id="regPincode" class="form-input" maxlength="6" placeholder="6-digit pincode" required>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="regAadhar">Aadhar Number</label>
-          <input type="text" id="regAadhar" class="form-input" placeholder="Enter 12-digit Aadhar" maxlength="12" required>
+        <div class="reg-step reg-step-3 reg-step-card hidden">
+          <div class="form-group">
+            <label>Face Enrollment *</label>
+            <video id="faceRegisterVideo" autoplay playsinline muted class="form-input camera-frame" style="height: 220px; background: #111; object-fit: cover;"></video>
+            <canvas id="faceRegisterCanvas" width="320" height="240" class="hidden"></canvas>
+            <input type="hidden" id="regFaceHash">
+            <input type="hidden" id="regFaceImage">
+            <div class="auth-actions" style="margin-top: 10px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="startFaceRegisterBtn">Start Camera</button>
+              <button type="button" class="btn btn-primary btn-sm" id="captureFaceRegisterBtn">Capture Face</button>
+            </div>
+            <p id="faceRegisterStatus" class="helper-text" style="margin-top: 8px;">Face not captured yet.</p>
+          </div>
+
+          <div class="form-group declaration-box">
+            <label style="display: flex; gap: 8px; align-items: flex-start;">
+              <input type="checkbox" id="regDeclaration" required style="margin-top: 3px;">
+              <span style="font-size: 13px; color: #9a3412;">
+                Warning: I confirm all details submitted above are real and correct as per my official identity/address records.
+                I understand false information can lead to rejection and legal action.
+              </span>
+            </label>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="regEmail">Email Address</label>
-          <input type="email" id="regEmail" class="form-input" placeholder="Enter your email" required>
+        <div class="auth-actions" style="margin-top: 12px;">
+          <button type="button" class="btn btn-secondary" id="regPrevBtn" style="flex:1;">Back</button>
+          <button type="button" class="btn btn-primary" id="regNextBtn" style="flex:1;">Next</button>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="registerBtn">
-          <span>📝 Register</span>
+        <button type="submit" class="btn btn-primary hidden" id="registerBtn" style="margin-top:10px;">
+          <span>Register</span>
         </button>
       </form>
     </div>
   </div>
 
   <script src="../js/user.js"></script>
+  <script src="../js/accessibility.js"></script>
 </body>
 </html>

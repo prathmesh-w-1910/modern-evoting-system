@@ -1,0 +1,31 @@
+voterId,fullName,aadhar,dob,constituency,district,state
+MHN100001,Arjun Patil,734829105672,1991-04-12,Nashik West,Nashik,Maharashtra
+MHN100002,Sneha Kulkarni,845920316781,1995-09-23,Nashik East,Nashik,Maharashtra
+MHP100003,Rohan Deshmukh,956031427890,1989-01-17,Pune Cantonment,Pune,Maharashtra
+MHP100004,Vaishnavi Jadhav,167142538901,1998-11-05,Shivajinagar,Pune,Maharashtra
+MHM100005,Pratik More,278253649012,1993-07-30,Dadar,Mumbai City,Maharashtra
+MHM100006,Aditi Sawant,389364750123,1997-03-09,Worli,Mumbai City,Maharashtra
+MHT100007,Sagar Shinde,490475861234,1990-12-14,Thane,Thane,Maharashtra
+MHT100008,Pooja Nimbalkar,501586972345,1994-06-21,Kalyan East,Thane,Maharashtra
+MHN100009,Nikhil Wagh,612697083456,1988-10-08,Nagpur South West,Nagpur,Maharashtra
+MHN100010,Komal Meshram,723708194567,1996-02-26,Nagpur Central,Nagpur,Maharashtra
+MHA100011,Ajinkya Pawar,834819205678,1992-08-03,Aurangabad East,Aurangabad,Maharashtra
+MHA100012,Neha Bhosale,945920316789,1999-05-19,Aurangabad Central,Aurangabad,Maharashtra
+MHK100013,Tejas Chavan,156031427890,1991-09-11,Kolhapur South,Kolhapur,Maharashtra
+MHK100014,Rutuja Mane,267142538901,1995-01-28,Karvir,Kolhapur,Maharashtra
+MHS100015,Abhijit Salunkhe,378253649012,1987-04-06,Satara,Satara,Maharashtra
+MHS100016,Ankita Mohite,489364750123,1998-12-22,Karad South,Satara,Maharashtra
+MHA100017,Omkar Gaikwad,590475861234,1993-03-15,Amravati,Amravati,Maharashtra
+MHA100018,Shivani Kale,601586972345,1997-07-01,Teosa,Amravati,Maharashtra
+MHS100019,Rahul Thorat,712697083456,1989-11-18,Solapur City Central,Solapur,Maharashtra
+MHS100020,Priyanka Shitole,823708194567,1996-06-10,Solapur South,Solapur,Maharashtra
+MHL100021,Gaurav Landge,934819205678,1990-02-04,Latur City,Latur,Maharashtra
+MHL100022,Monika Raut,145920316789,1994-08-27,Latur Rural,Latur,Maharashtra
+MHB100023,Shreyas Ingale,256031427890,1992-10-13,Beed,Beed,Maharashtra
+MHB100024,Asmita Kharat,367142538901,1999-04-29,Majalgaon,Beed,Maharashtra
+MHR100025,Vinayak Kadam,478253649012,1988-07-16,Ratnagiri,Ratnagiri,Maharashtra
+MHR100026,Meera Naik,589364750123,1995-12-03,Rajapur,Ratnagiri,Maharashtra
+MHC100027,Sachin Teli,690475861234,1991-05-25,Chandrapur,Chandrapur,Maharashtra
+MHC100028,Trupti Gawande,701586972345,1997-09-14,Ballarpur,Chandrapur,Maharashtra
+MHJ100029,Aman Dhumal,812697083456,1993-01-31,Jalgaon City,Jalgaon,Maharashtra
+MHJ100030,Reshma Mahajan,923708194567,1998-03-20,Pachora,Jalgaon,Maharashtra

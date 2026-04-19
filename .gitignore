@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+artifacts/
+cache/
+coverage/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local uploads and generated assets
+frontend/uploads/
+
+# Python
+.venv/
+.venv-face/
+python/.venv/
+python/models/
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

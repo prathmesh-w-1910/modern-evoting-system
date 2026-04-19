@@ -20,8 +20,8 @@ app.use(cors({
   origin: '*',
   credentials: true
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '8mb' }));
+app.use(express.urlencoded({ extended: true, limit: '8mb' }));
 
 // Serve static files
 app.use('/uploads', express.static(path.join(__dirname, '../frontend/uploads')));
@@ -76,6 +76,42 @@ app.get('/admin/dashboard', (req, res) => {
 
 app.get('/results', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/public/results.html'));
+});
+
+app.get('/live-results', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/live-results.html'));
+});
+
+app.get('/candidates', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/candidates.html'));
+});
+
+app.get('/demo', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/demo.html'));
+});
+
+app.get('/help', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/help.html'));
+});
+
+app.get('/contact', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/contact.html'));
+});
+
+app.get('/rules', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/rules.html'));
+});
+
+app.get('/compliance', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/compliance.html'));
+});
+
+app.get('/zkp', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/zkp.html'));
+});
+
+app.get('/verify', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/verify.html'));
 });
 
 // Error handling middleware

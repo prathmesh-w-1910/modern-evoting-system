@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Vote Counting - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">&#x1F4C8; <span data-i18n="nav_live">Live Vote Count</span></div>
+        <div class="navbar-actions">
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="mr">मराठी</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="location.reload()">
+            &#x1F504; <span data-i18n="btn_refresh">Refresh</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">
+            &#x1F4CA; <span data-i18n="btn_results">Results</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/candidates'">
+            &#x1F464; <span data-i18n="btn_candidates">Candidates</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/demo'">
+            &#x1F3AE; <span data-i18n="btn_demo">Demo</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/help'">
+            &#x2753; Help
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/contact'">
+            &#x1F4DE; Contact
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/rules'">
+            &#x1F4DC; Rules
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/compliance'">
+            &#x1F4DC; Compliance
+          </button>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">
+            &#x1F3E0; <span data-i18n="btn_home">Home</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="alertContainer" style="margin-top: 20px;"></div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="live_title">Live Vote Counting</h2>
+          <div class="badge badge-info" id="electionStatusBadge">Loading...</div>
+        </div>
+        <div class="card-body">
+          <p style="color: #6b7280; margin-bottom: 10px;" data-i18n="live_subtitle">
+            Auto-refreshing results every few seconds
+          </p>
+          <div style="font-size: 12px; color: #6b7280;">
+            <span data-i18n="live_last_updated">Last updated</span>: <span id="lastUpdated">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="results_summary">Election Summary</h2>
+        </div>
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">&#x1F5F3;&#xFE0F;</div>
+              <div class="stat-details">
+                <h3 id="totalVotes">0</h3>
+                <p data-i18n="results_total_votes">Total Votes Cast</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon success">&#x1F3AF;</div>
+              <div class="stat-details">
+                <h3 id="totalCandidates">0</h3>
+                <p data-i18n="results_total_candidates">Candidates</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon info">&#x1F451;</div>
+              <div class="stat-details">
+                <h3 id="leadingCandidate">-</h3>
+                <p data-i18n="results_leading">Leading Candidate</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon primary">&#x1F5F3;&#xFE0F;</div>
+              <div class="stat-details">
+                <h3 id="notaVotes">0</h3>
+                <p data-i18n="results_nota_votes">NOTA Votes</p>
+                <div style="font-size: 12px; color: #6b7280;" id="notaShare">0%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="results_distribution">Vote Distribution</h2>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="resultsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Turnout Timeline (Last 24 Hours)</h2>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="turnoutChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="results_details">Detailed Results</h2>
+        </div>
+        <div class="card-body">
+          <div id="resultsTable">
+            <div class="spinner"></div>
+            <p class="text-center" style="color: #6b7280; margin-top: 10px;">
+              Loading results...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/accessibility.js"></script>
+  <script src="../js/live-results.js"></script>
+</body>
+</html>

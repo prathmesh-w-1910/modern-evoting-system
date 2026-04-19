@@ -9,6 +9,12 @@ const userSchema = new mongoose.Schema({
     trim: true,
     minlength: [3, 'Username must be at least 3 characters']
   },
+  voterId: {
+    type: String,
+    default: '',
+    uppercase: true,
+    trim: true
+  },
   password: {
     type: String,
     required: [true, 'Password is required'],
@@ -27,6 +33,48 @@ const userSchema = new mongoose.Schema({
     lowercase: true,
     match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email']
   },
+  age: {
+    type: Number,
+    default: null
+  },
+  addressLine1: {
+    type: String,
+    default: ''
+  },
+  addressLine2: {
+    type: String,
+    default: ''
+  },
+  landmark: {
+    type: String,
+    default: ''
+  },
+  city: {
+    type: String,
+    default: ''
+  },
+  district: {
+    type: String,
+    default: ''
+  },
+  state: {
+    type: String,
+    default: ''
+  },
+  constituency: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  eligibilityStatus: {
+    type: String,
+    enum: ['not_in_roll', 'in_roll_unverified', 'in_roll_verified', 'voted', 'blocked'],
+    default: 'not_in_roll'
+  },
+  pincode: {
+    type: String,
+    default: ''
+  },
   otp: {
     type: String,
     default: null
@@ -38,6 +86,59 @@ const userSchema = new mongoose.Schema({
   isVerified: {
     type: Boolean,
     default: false
+  },
+  isApproved: {
+    type: Boolean,
+    default: false
+  },
+  faceHash: {
+    type: String,
+    default: null
+  },
+  faceEmbedding: {
+    type: [Number],
+    default: undefined
+  },
+  faceModel: {
+    type: String,
+    default: null
+  },
+  faceEnrolled: {
+    type: Boolean,
+    default: false
+  },
+  pendingFaceChallenge: {
+    type: String,
+    default: null
+  },
+  pendingFaceChallengeExpiry: {
+    type: Date,
+    default: null
+  },
+  faceVerifiedUntil: {
+    type: Date,
+    default: null
+  },
+  faceFailCount: {
+    type: Number,
+    default: 0
+  },
+  faceBlockedUntil: {
+    type: Date,
+    default: null
+  },
+  lastFaceFailAt: {
+    type: Date,
+    default: null
+  },
+  approvedAt: {
+    type: Date,
+    default: null
+  },
+  approvedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Admin',
+    default: null
   },
   hasVoted: {
     type: Boolean,

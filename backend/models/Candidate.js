@@ -25,6 +25,34 @@ const candidateSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Image URL is required']
   },
+  dob: {
+    type: String,
+    default: ''
+  },
+  details: {
+    type: String,
+    default: ''
+  },
+  criminalCases: {
+    type: Number,
+    default: 0
+  },
+  workDone: {
+    type: String,
+    default: ''
+  },
+  agenda: {
+    type: String,
+    default: ''
+  },
+  assets: {
+    type: String,
+    default: ''
+  },
+  constituency: {
+    type: String,
+    default: ''
+  },
   addedBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Admin',

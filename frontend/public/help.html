@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & FAQ - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">&#x2753; Help / FAQ</div>
+        <div class="navbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/candidates'">&#x1F464; Candidates</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/live-results'">&#x1F4C8; Live Count</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">&#x1F4CA; Results</button>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">&#x1F3E0; Home</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 8px;">How do I register?</h3>
+            <p style="color: #6b7280;">Use the registration form on the login page. Your account will be pending admin approval.</p>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 8px;">Why can’t I login?</h3>
+            <p style="color: #6b7280;">Login is available only after admin approval and OTP verification.</p>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 8px;">Can I change my vote?</h3>
+            <p style="color: #6b7280;">No. Once a vote is recorded on blockchain, it cannot be changed.</p>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 8px;">Where can I see candidates?</h3>
+            <p style="color: #6b7280;">Open the Candidates page from Quick Links or the public pages section.</p>
+          </div>
+          <div style="margin-top: 20px;">
+            <h3 style="margin-bottom: 8px;">Is my vote private?</h3>
+            <p style="color: #6b7280;">Read the Zero-Knowledge tutorial to understand how privacy is preserved.</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top: 10px;" onclick="window.location.href='/zkp'">
+              &#x1F4D6; Zero-Knowledge Tutorial
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/accessibility.js"></script>
+</body>
+</html>

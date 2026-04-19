@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance & Legal - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">&#x1F4DC; Compliance & Legal</div>
+        <div class="navbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/help'">&#x2753; Help</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/contact'">&#x1F4DE; Contact</button>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">&#x1F3E0; Home</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title">Smart Contract Code (Read-only)</h2>
+        </div>
+        <div class="card-body">
+          <pre style="background:#111827;color:#e5e7eb;padding:15px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
+
+contract Voting {
+    struct Candidate {
+        uint256 id;
+        string name;
+        string party;
+        string motto;
+        string imageUrl;
+        uint256 voteCount;
+        bool exists;
+    }
+
+    struct Voter {
+        string userId;
+        bool hasVoted;
+        uint256 votedCandidateId;
+        uint256 timestamp;
+    }
+
+    address public admin;
+    bool public electionActive;
+    uint256 public candidateCount;
+    uint256 public totalVotes;
+
+    // ... (full code available in repository)
+}
+          </pre>
+          <p style="color:#6b7280;margin-top:10px;">Full contract is available in the project repository. This snippet is read-only.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Privacy Policy (GDPR / DPDP)</h2>
+        </div>
+        <div class="card-body">
+          <p style="color:#6b7280;line-height:1.7;">
+            We collect only necessary voter details (name, email, Aadhaar number) for verification and access control.
+            Sensitive data is stored securely, access is restricted to authorized admins, and all actions are audit-logged.
+            Voter data is never shared with third parties. Users may request deletion of their data after the election period.
+          </p>
+          <p style="color:#6b7280;line-height:1.7;margin-top:10px;">
+            This demo follows GDPR/DPDP principles such as data minimization, access control, auditability,
+            and purpose limitation. Replace this text with your official compliance policy for production.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Security Audit Certificate (Mock)</h2>
+        </div>
+        <div class="card-body">
+          <div style="border:2px dashed #e5e7eb;border-radius:15px;padding:25px;text-align:center;background:#f9fafb;">
+            <div style="font-size:48px;margin-bottom:10px;">&#x1F3C6;</div>
+            <h3 style="margin-bottom:8px;">Certified Secure E‑Voting System</h3>
+            <p style="color:#6b7280;margin-bottom:12px;">Issued by: Independent Security Lab</p>
+            <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+              <span class="badge badge-success">Audit Passed</span>
+              <span class="badge badge-info">ISO/IEC 27001</span>
+              <span class="badge badge-warning">Mock Certificate</span>
+            </div>
+            <p style="color:#6b7280;margin-top:12px;font-size:12px;">
+              This is a demo certificate for presentation purposes only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/accessibility.js"></script>
+</body>
+</html>

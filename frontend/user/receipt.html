@@ -6,12 +6,52 @@
   <title>Vote Receipt - E-Voting System</title>
   <link rel="stylesheet" href="../css/styles.css">
   <style>
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .security-card {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .security-card h4 {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .security-card p {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .timeline-box {
+      margin-top: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .timeline-box ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.6;
+    }
     @media print {
       .no-print {
         display: none;
       }
       body {
         background: white;
+      }
+      .receipt {
+        box-shadow: none;
       }
     }
   </style>
@@ -20,17 +60,11 @@
   <div class="dashboard">
     <nav class="navbar no-print">
       <div class="navbar-content">
-        <div class="navbar-brand">🗳️ E-Voting System</div>
+        <div class="navbar-brand">E-Voting System</div>
         <div style="display: flex; gap: 10px;">
-          <button class="btn btn-primary btn-sm" onclick="window.print()">
-            🖨️ Print Receipt
-          </button>
-          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">
-            📊 View Results
-          </button>
-          <button class="btn btn-danger btn-sm" onclick="logout()">
-            🚪 Logout
-          </button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">Print Receipt</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">View Results</button>
+          <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
         </div>
       </div>
     </nav>
@@ -38,18 +72,16 @@
     <div class="container">
       <div class="receipt">
         <div class="receipt-header">
-          <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+          <div style="font-size: 40px; margin-bottom: 10px;">Confirmed</div>
           <h1 class="receipt-title">Vote Successfully Recorded</h1>
           <p style="color: #6b7280; font-size: 14px;">
-            Your vote has been securely recorded on the blockchain
+            Your vote has been submitted with wallet signature and stored on blockchain.
           </p>
         </div>
 
         <div id="receiptContent">
           <div class="spinner"></div>
-          <p class="text-center" style="color: #6b7280; margin-top: 10px;">
-            Loading receipt details...
-          </p>
+          <p class="text-center" style="color: #6b7280; margin-top: 10px;">Loading receipt details...</p>
         </div>
 
         <div id="receiptDetails" class="hidden">
@@ -91,18 +123,55 @@
           <div class="receipt-item" style="border-bottom: none;">
             <span class="receipt-label">Status:</span>
             <span class="receipt-value">
-              <span class="badge badge-success">✅ Confirmed</span>
+              <span class="badge badge-success" id="chainStatusBadge">Confirmed</span>
             </span>
           </div>
 
-          <div class="receipt-success">
-            🎉 Thank you for participating in this election!
+          <div class="timeline-box">
+            <div style="font-weight:700; margin-bottom:8px; color:#0f172a;">What happened after you clicked Vote</div>
+            <ol>
+              <li>MetaMask requested your confirmation and digital signature.</li>
+              <li>Your signed transaction was sent to the blockchain network.</li>
+              <li>The network mined it in a block and returned a transaction hash.</li>
+              <li>This system verified the transaction and saved a non-sensitive receipt.</li>
+            </ol>
           </div>
+
+          <div class="security-grid">
+            <div class="security-card">
+              <h4>1) Signature Protected</h4>
+              <p>Without your wallet approval, vote transaction cannot be submitted.</p>
+            </div>
+            <div class="security-card">
+              <h4>2) Immutable Record</h4>
+              <p>After confirmation, blockchain records are not editable by admin or server.</p>
+            </div>
+            <div class="security-card">
+              <h4>3) Publicly Verifiable</h4>
+              <p>Anyone can verify this transaction hash through the public verify page.</p>
+            </div>
+            <div class="security-card">
+              <h4>4) Private Choice</h4>
+              <p>Receipt shows proof of cast event, not your chosen candidate details.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding: 15px; border-radius: 12px; background: #f9fafb; border: 1px dashed #e5e7eb;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:15px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:600; margin-bottom:6px;">Public Verification</div>
+                <a id="verifyLink" href="#" style="font-size:12px; color:#2563eb; word-break:break-all;">Loading...</a>
+                <div id="chainHint" style="margin-top:6px; font-size:12px; color:#6b7280;">Checking on-chain status...</div>
+              </div>
+              <img id="verifyQr" alt="Verify QR" style="width:180px; height:180px; border-radius:10px; background:#fff; border:1px solid #e5e7eb;">
+            </div>
+          </div>
+
+          <div class="receipt-success">Thank you for participating in this election.</div>
 
           <div style="margin-top: 25px; padding-top: 25px; border-top: 2px dashed var(--border-color); text-align: center;">
             <p style="font-size: 12px; color: #6b7280; line-height: 1.6;">
-              This receipt confirms that your vote has been recorded on the Ethereum blockchain.
-              The transaction is immutable and cannot be altered.
+              This receipt confirms your vote transaction exists on chain and can be independently verified.
             </p>
           </div>
         </div>
@@ -111,10 +180,45 @@
   </div>
 
   <script>
+    const API_URL = 'http://localhost:5000/api';
+
     function logout() {
       localStorage.removeItem('userToken');
       localStorage.removeItem('voteReceipt');
       window.location.href = '/';
+    }
+
+    async function loadPublicChainStatus(txHash) {
+      const chainHint = document.getElementById('chainHint');
+      const chainStatusBadge = document.getElementById('chainStatusBadge');
+
+      try {
+        const res = await fetch(`${API_URL}/voting/transaction-public/${encodeURIComponent(txHash)}`);
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById('blockNumber').textContent = data.data.blockNumber || document.getElementById('blockNumber').textContent;
+          document.getElementById('gasUsed').textContent = data.data.gasUsed || document.getElementById('gasUsed').textContent;
+
+          if (String(data.data.status).toLowerCase() === 'success') {
+            chainStatusBadge.className = 'badge badge-success';
+            chainStatusBadge.textContent = 'Confirmed On-Chain';
+            chainHint.textContent = `On-chain verification complete. Block #${data.data.blockNumber}.`;
+          } else {
+            chainStatusBadge.className = 'badge badge-danger';
+            chainStatusBadge.textContent = 'Failed';
+            chainHint.textContent = 'Transaction found but status is failed.';
+          }
+        } else {
+          chainStatusBadge.className = 'badge badge-warning';
+          chainStatusBadge.textContent = 'Pending Check';
+          chainHint.textContent = 'Could not verify publicly right now. You can retry from verify page.';
+        }
+      } catch (e) {
+        chainStatusBadge.className = 'badge badge-warning';
+        chainStatusBadge.textContent = 'Pending Check';
+        chainHint.textContent = 'Public check unavailable at the moment. Verify manually via link.';
+      }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
@@ -128,12 +232,11 @@
 
       try {
         const receipt = JSON.parse(receiptData);
-        
+
         document.getElementById('receiptContent').classList.add('hidden');
         document.getElementById('receiptDetails').classList.remove('hidden');
 
-        // Fetch user data
-        const response = await fetch('http://localhost:5000/api/auth/user', {
+        const response = await fetch(`${API_URL}/auth/user`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -152,6 +255,16 @@
         document.getElementById('timestamp').textContent = new Date(receipt.timestamp).toLocaleString();
         document.getElementById('walletAddress').textContent = receipt.walletAddress || 'N/A';
 
+        const verifyUrl = `${window.location.origin}/verify?tx=${encodeURIComponent(receipt.transactionHash)}`;
+        const verifyLink = document.getElementById('verifyLink');
+        verifyLink.textContent = verifyUrl;
+        verifyLink.href = verifyUrl;
+
+        const qrImg = document.getElementById('verifyQr');
+        const qrData = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(verifyUrl)}`;
+        qrImg.src = qrData;
+
+        await loadPublicChainStatus(receipt.transactionHash);
       } catch (error) {
         console.error('Error loading receipt:', error);
         alert('Failed to load receipt details');

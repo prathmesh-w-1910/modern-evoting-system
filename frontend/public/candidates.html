@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Information - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">&#x1F464; <span data-i18n="nav_candidates">Candidate Information</span></div>
+        <div class="navbar-actions">
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="mr">मराठी</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/live-results'">
+            &#x1F4C8; <span data-i18n="btn_live">Live Count</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">
+            &#x1F4CA; <span data-i18n="btn_results">Results</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/demo'">
+            &#x1F3AE; <span data-i18n="btn_demo">Demo</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/help'">
+            &#x2753; Help
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/contact'">
+            &#x1F4DE; Contact
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/rules'">
+            &#x1F4DC; Rules
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/compliance'">
+            &#x1F4DC; Compliance
+          </button>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">
+            &#x1F3E0; <span data-i18n="btn_home">Home</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="candidates_title">Candidate Information</h2>
+        </div>
+        <div class="card-body">
+          <p style="color: #6b7280;" data-i18n="candidates_subtitle">
+            Public profiles of all candidates in this election
+          </p>
+        </div>
+      </div>
+
+      <div id="candidatesContainer" class="candidates-grid" style="margin-top: 20px;">
+        <div class="text-center" style="padding: 40px; color: #6b7280; grid-column: 1 / -1;">
+          <div class="spinner"></div>
+          <p data-i18n="candidates_loading">Loading candidates...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/accessibility.js"></script>
+  <script src="../js/candidates.js"></script>
+</body>
+</html>

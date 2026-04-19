@@ -16,6 +16,7 @@
           <div class="wallet-badge" id="walletStatus">
             <span>🔌 Not Connected</span>
           </div>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
           <div class="user-info">
             <div class="user-avatar" id="userAvatar">U</div>
             <div>
@@ -61,6 +62,39 @@
           <button class="btn btn-primary" id="connectWalletBtn">
             🦊 Connect MetaMask Wallet
           </button>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quick Links</h2>
+        </div>
+        <div class="card-body quick-links-grid">
+          <a class="btn btn-primary btn-sm" href="/candidates">&#x1F464; Candidate Info</a>
+          <a class="btn btn-secondary btn-sm" href="/live-results">&#x1F4C8; Live Vote Count</a>
+          <a class="btn btn-secondary btn-sm" href="/results">&#x1F4CA; Results</a>
+          <a class="btn btn-secondary btn-sm" href="/demo">&#x1F3AE; Demo Mode</a>
+          <a class="btn btn-secondary btn-sm" href="/help">&#x2753; Help / FAQ</a>
+          <a class="btn btn-secondary btn-sm" href="/contact">&#x1F4DE; Contact / Helpline</a>
+          <a class="btn btn-secondary btn-sm" href="/rules">&#x1F4DC; Rules / Guidelines</a>
+          <a class="btn btn-secondary btn-sm" href="/compliance">&#x1F4DC; Compliance & Legal</a>
+          <a class="btn btn-secondary btn-sm" href="/zkp">&#x1F4D6; Zero-Knowledge</a>
+          <a class="btn btn-secondary btn-sm" href="/verify">&#x1F50E; Verify Vote</a>
+        </div>
+      </div>
+
+      <!-- Public Notices -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Official Notices</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshNoticesUserBtn">Refresh</button>
+        </div>
+        <div class="card-body" id="userNoticesBox">
+          <div class="skeleton-table">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
         </div>
       </div>
 
@@ -129,11 +163,11 @@
     </div>
   </div>
 
-  <!-- Vote Confirmation Modal -->
+    <!-- Vote Confirmation Modal -->
   <div id="voteModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>⚠️ Confirm Your Vote</h2>
+        <h2>Confirm Your Vote</h2>
         <button class="modal-close" id="closeVoteModal">&times;</button>
       </div>
       
@@ -157,19 +191,27 @@
           By clicking "Confirm Vote", you agree that this is your final choice. The transaction will be processed through MetaMask and recorded on the blockchain.
         </p>
 
+        <div style="margin-top:10px; background:#f8fbff; border:1px solid #dbeafe; border-radius:10px; padding:10px;">
+          <div style="font-weight:600; margin-bottom:6px; color:#0f172a;">Why this is secure</div>
+          <ul style="margin:0; padding-left:18px; color:#475569; font-size:12px; line-height:1.6;">
+            <li>Vote is sent only after your MetaMask signature.</li>
+            <li>Transaction gets a unique hash and block confirmation.</li>
+            <li>After confirmation, record cannot be altered.</li>
+          </ul>
+        </div>
+
         <div style="display: flex; gap: 10px; margin-top: 25px;">
           <button class="btn btn-success" id="confirmVoteBtn" style="flex: 1;">
-            ✅ Confirm Vote
+            Confirm Vote
           </button>
           <button class="btn btn-secondary" id="cancelVoteBtn" style="flex: 1;">
-            ❌ Cancel
+            Cancel
           </button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Loading Modal -->
+<!-- Loading Modal -->
   <div id="loadingModal" class="modal">
     <div class="modal-content text-center" style="max-width: 400px;">
       <div class="spinner" style="margin: 30px auto;"></div>
@@ -183,6 +225,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+  <script src="../js/accessibility.js"></script>
   <script src="../js/user.js"></script>
   <script>
     // Check authentication on page load
@@ -197,3 +240,4 @@
   </script>
 </body>
 </html>
+

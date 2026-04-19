@@ -23,9 +23,12 @@ contract Voting {
     bool public electionActive;
     uint256 public candidateCount;
     uint256 public totalVotes;
+    uint256 public voterRollVersion;
+    string public currentVoterRollHash;
 
     mapping(uint256 => Candidate) public candidates;
     mapping(string => Voter) public voters;
+    mapping(uint256 => string) public voterRollHashes;
     
     uint256[] public candidateIds;
     string[] public voterIds;
@@ -35,6 +38,7 @@ contract Voting {
     event VoteCast(string indexed voterId, uint256 indexed candidateId, uint256 timestamp);
     event ElectionStatusChanged(bool isActive);
     event VotersReset();
+    event VoterRollHashCommitted(uint256 indexed version, string rollHash, uint256 timestamp);
 
     modifier onlyAdmin() {
         require(msg.sender == admin, "Only admin can perform this action");
@@ -51,6 +55,8 @@ contract Voting {
         electionActive = false;
         candidateCount = 0;
         totalVotes = 0;
+        voterRollVersion = 0;
+        currentVoterRollHash = "";
     }
 
     // Add a new candidate
@@ -146,6 +152,18 @@ contract Voting {
         totalVotes = 0;
         
         emit VotersReset();
+    }
+
+    // Anchor voter-roll snapshot hash on-chain (transparency + tamper-evidence)
+    function commitVoterRollHash(string memory _rollHash) public onlyAdmin {
+        require(!electionActive, "Cannot change voter roll hash during active election");
+        require(bytes(_rollHash).length > 0, "Roll hash is required");
+
+        voterRollVersion++;
+        currentVoterRollHash = _rollHash;
+        voterRollHashes[voterRollVersion] = _rollHash;
+
+        emit VoterRollHashCommitted(voterRollVersion, _rollHash, block.timestamp);
     }
 
     // Check if user has voted

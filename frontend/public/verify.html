@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Vote - E-Voting System</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <div class="navbar-brand">&#x1F50E; Verify Vote</div>
+        <div class="navbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/help'">&#x2753; Help</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/results'">&#x1F4CA; Results</button>
+          <button class="btn btn-secondary btn-sm accessibility-toggle">A+</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.location.href='/'">&#x1F3E0; Home</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+          <h2 class="card-title">Public Vote Verification</h2>
+        </div>
+        <div class="card-body">
+          <p style="color:#6b7280;">Enter your transaction hash to confirm your vote was recorded on blockchain.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 15px;">
+            <input id="txInput" class="form-input" placeholder="Enter transaction hash" style="flex:1; min-width:260px;">
+            <button class="btn btn-primary" id="verifyBtn">Verify</button>
+          </div>
+          <div id="verifyResult" style="margin-top: 20px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/accessibility.js"></script>
+  <script src="../js/verify.js"></script>
+</body>
+</html>

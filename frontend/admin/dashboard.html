@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard - E-Voting System</title>
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .admin-top-tabs {
+      position: sticky;
+      top: 70px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    .admin-tab-btn.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    .admin-panel.hidden-panel {
+      display: none;
+    }
+  </style>
 </head>
 <body>
   <div class="dashboard">
@@ -31,8 +54,25 @@
     <div class="container">
       <div id="alertContainer" style="margin-top: 20px;"></div>
 
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <div class="admin-sidebar-title">Navigation</div>
+          <div class="admin-top-tabs">
+            <button class="btn btn-secondary btn-sm admin-tab-btn active" data-target="overview">Overview</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="election">Election</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="candidates">Candidates</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="voters">Voters</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="communication">Communication</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="roll">Voter Roll</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="blockchain">Blockchain</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="audit">Audit Logs</button>
+            <button class="btn btn-secondary btn-sm admin-tab-btn" data-target="roles">Roles</button>
+          </div>
+        </aside>
+        <div class="admin-content">
+
       <!-- Statistics Cards -->
-      <div class="stats-grid" style="margin-top: 20px;">
+      <div class="stats-grid admin-panel" data-panel="overview" style="margin-top: 20px;">
         <div class="stat-card">
           <div class="stat-icon primary">👥</div>
           <div class="stat-details">
@@ -67,7 +107,7 @@
       </div>
 
       <!-- Election Control Panel -->
-      <div class="card">
+      <div class="card admin-panel" data-panel="election">
         <div class="card-header">
           <h2 class="card-title">Election Control</h2>
           <div class="badge badge-info" id="electionStatusBadge">Checking...</div>
@@ -91,7 +131,7 @@
       </div>
 
       <!-- Candidate Management -->
-      <div class="card">
+      <div class="card admin-panel" data-panel="candidates">
         <div class="card-header">
           <h2 class="card-title">Candidate Management</h2>
           <button class="btn btn-primary btn-sm" id="addCandidateBtn">
@@ -100,41 +140,254 @@
         </div>
         <div class="card-body">
           <div id="candidatesTable">
-            <div class="spinner"></div>
-            <p class="text-center" style="color: #6b7280; margin-top: 10px;">
-              Loading candidates...
-            </p>
+            <div class="skeleton-table">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Voters List -->
-      <div class="card">
+      <div class="card admin-panel" data-panel="voters">
         <div class="card-header">
           <h2 class="card-title">Registered Voters</h2>
           <span id="votersCount">0 voters</span>
         </div>
         <div class="card-body">
           <div id="votersTable">
-            <div class="spinner"></div>
-            <p class="text-center" style="color: #6b7280; margin-top: 10px;">
-              Loading voters...
-            </p>
+            <div class="skeleton-table">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Risk Dashboard -->
+      <div class="card admin-panel" data-panel="overview">
+        <div class="card-header">
+          <h2 class="card-title">Risk Dashboard</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshRiskBtn">
+            Refresh
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="riskSummaryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+            <div class="stat-card"><div class="stat-details"><h3 id="riskBlockedUsers">0</h3><p>Blocked Users</p></div></div>
+            <div class="stat-card"><div class="stat-details"><h3 id="riskHighFails">0</h3><p>High Fail Users</p></div></div>
+            <div class="stat-card"><div class="stat-details"><h3 id="riskPending7d">0</h3><p>Pending > 7 Days</p></div></div>
+            <div class="stat-card"><div class="stat-details"><h3 id="riskFaceFail24h">0</h3><p>Face Failures (24h)</p></div></div>
+            <div class="stat-card"><div class="stat-details"><h3 id="riskCritical24h">0</h3><p>Critical Actions (24h)</p></div></div>
+            <div class="stat-card"><div class="stat-details"><h3 id="riskRoleChanges7d">0</h3><p>Role Changes (7d)</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Communication Center -->
+      <div class="card admin-panel" data-panel="communication">
+        <div class="card-header">
+          <h2 class="card-title">Communication Center</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshNoticesBtn">Refresh</button>
+        </div>
+        <div class="card-body">
+          <form id="noticeForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px;">
+            <input id="noticeTitle" class="form-input" placeholder="Notice title" maxlength="120" required>
+            <select id="noticeType" class="form-input">
+              <option value="general">General</option>
+              <option value="maintenance">Maintenance</option>
+              <option value="election">Election Timing</option>
+              <option value="security">Security</option>
+            </select>
+            <input id="noticeExpiry" class="form-input" type="datetime-local" title="Optional expiry">
+            <textarea id="noticeMessage" class="form-input" rows="2" placeholder="Write broadcast message for voters..." style="grid-column:1/-1;" maxlength="1200" required></textarea>
+            <button class="btn btn-primary btn-sm" id="publishNoticeBtn" type="submit" style="width:max-content;">Publish Notice</button>
+          </form>
+          <div id="noticesTable">
+            <p style="color:#6b7280;">Loading notices...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voter Roll Manager -->
+      <div class="card admin-panel" data-panel="roll">
+        <div class="card-header">
+          <h2 class="card-title">Voter Roll Manager</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshRollStatsBtn">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="badge badge-info">Total: <span id="rollTotal">0</span></span>
+            <span class="badge badge-success">Active: <span id="rollActive">0</span></span>
+            <span class="badge badge-warning">Anchor Version: <span id="rollAnchorVersion">-</span></span>
+          </div>
+          <p style="font-size:12px;color:#6b7280;margin-bottom:8px;">
+            CSV headers required: <code>voterId,fullName,aadhar,dob,constituency,district,state</code>
+          </p>
+          <form id="voterRollForm">
+            <div id="rollStepIndicator" class="step-indicator">Step 1 of 2: Add CSV</div>
+            <div class="roll-step roll-step-1">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="voterRollFile" type="file" accept=".csv,text/csv" class="form-input" style="max-width:320px;">
+                <button class="btn btn-secondary btn-sm" id="loadRollFileBtn" type="button">Load File</button>
+                <span id="rollFileName" style="font-size:12px;color:#6b7280;">No file selected</span>
+              </div>
+              <textarea id="voterRollCsv" class="form-input" rows="6" placeholder="Paste CSV rows here..." required></textarea>
+              <div style="margin-top:10px;">
+                <button class="btn btn-secondary btn-sm" id="rollNextBtn" type="button">Next: Review</button>
+              </div>
+            </div>
+            <div class="roll-step roll-step-2 hidden">
+              <div id="rollSummary" class="info-item" style="margin-bottom:10px;">Rows detected: 0</div>
+              <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;">
+                <input type="checkbox" id="rollConfirm" style="margin-top:3px;">
+                <span style="font-size:13px;color:#475569;">I confirm this voter roll is verified and ready for proposal approval workflow.</span>
+              </label>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-secondary btn-sm" id="rollBackBtn" type="button">Back</button>
+                <button class="btn btn-primary btn-sm" id="importRollBtn" type="submit">Create Proposal</button>
+              </div>
+            </div>
+          </form>
+          <div id="rollTopStates" style="margin-top:12px;color:#6b7280;"></div>
+          <div id="rollAnchorStatus" style="margin-top:6px;color:#6b7280;"></div>
+          <div id="rollProposals" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Blockchain Monitor -->
+      <div class="card admin-panel" data-panel="blockchain">
+        <div class="card-header">
+          <h2 class="card-title">Blockchain Monitor</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshBlockchainBtn">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div id="blockchainSummaryGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+            <div class="info-item"><span>Network</span><strong id="bcNetworkName">-</strong></div>
+            <div class="info-item"><span>Chain ID</span><strong id="bcChainId">-</strong></div>
+            <div class="info-item"><span>Latest Block</span><strong id="bcLatestBlock">-</strong></div>
+            <div class="info-item"><span>Contract Address</span><strong id="bcContractAddress" style="font-size:12px;word-break:break-all;">-</strong></div>
+            <div class="info-item"><span>Admin Wallet</span><strong id="bcAdminWallet" style="font-size:12px;word-break:break-all;">-</strong></div>
+            <div class="info-item"><span>Gas Price (wei)</span><strong id="bcGasPrice">-</strong></div>
+            <div class="info-item"><span>Election Status</span><strong id="bcElectionStatus">-</strong></div>
+            <div class="info-item"><span>Total Votes</span><strong id="bcTotalVotes">-</strong></div>
+            <div class="info-item"><span>Candidate Count</span><strong id="bcCandidateCount">-</strong></div>
+            <div class="info-item"><span>Voter Roll Hash</span><strong id="bcRollHash" style="font-size:12px;word-break:break-all;">-</strong></div>
+          </div>
+
+          <div style="margin-top:14px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;">
+            <div style="font-weight:600;margin-bottom:8px;">Transaction Quick Check</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="bcTxHashInput" class="form-input" placeholder="Paste transaction hash (0x...)" style="max-width:520px;">
+              <button class="btn btn-primary btn-sm" id="checkBlockchainTxBtn" type="button">Check</button>
+            </div>
+            <div id="bcTxCheckResult" style="margin-top:8px;color:#6b7280;font-size:13px;"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div style="font-weight:600;margin-bottom:8px;">Recent On-Chain Actions</div>
+            <div id="blockchainRecentTxs">
+              <div class="skeleton-table">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Logs -->
+      <div class="card admin-panel" data-panel="audit">
+        <div class="card-header">
+          <h2 class="card-title">Audit Logs</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshAuditBtn">
+            &#x1F504; Refresh Logs
+          </button>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px;">
+            <input id="auditSearch" class="form-input" placeholder="Search action/entity">
+            <input id="auditAction" class="form-input" placeholder="Action (e.g. VOTES_RESET)">
+            <input id="auditEntity" class="form-input" placeholder="Entity (User/Admin)">
+            <input id="auditRole" class="form-input" placeholder="Role (super_admin)">
+          </div>
+          <div id="auditLogsTable">
+            <div class="skeleton-table">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
+            <button class="btn btn-secondary btn-sm" id="auditPrevBtn">Prev</button>
+            <span id="auditPageInfo" style="align-self:center;color:#6b7280;">Page 1</span>
+            <button class="btn btn-secondary btn-sm" id="auditNextBtn">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Management -->
+      <div class="card admin-panel" id="roleManagerCard" data-panel="roles">
+        <div class="card-header">
+          <h2 class="card-title">Role Manager</h2>
+          <button class="btn btn-secondary btn-sm" id="refreshAdminsBtn">
+            &#x1F504; Refresh Admins
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="adminsTable">
+            <div class="skeleton-table">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
     </div>
   </div>
 
-  <!-- Add Candidate Modal -->
+    <!-- Add Candidate Modal -->
   <div id="addCandidateModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>➕ Add New Candidate</h2>
+        <h2>Add New Candidate</h2>
         <button class="modal-close" id="closeAddModal">&times;</button>
       </div>
       
       <form id="addCandidateForm">
+        <div class="form-group" style="background:#f8fbff;border:1px solid #dbeafe;border-radius:10px;padding:10px;">
+          <label style="margin-bottom:8px;">Quick Fill Tools</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+            <select id="candidateTemplate" class="form-input">
+              <option value="">Select profile template</option>
+              <option value="development">Development Focus</option>
+              <option value="education">Education + Youth Focus</option>
+              <option value="agri">Agriculture + Rural Focus</option>
+              <option value="women">Women Safety + Welfare Focus</option>
+              <option value="health">Public Health Focus</option>
+              <option value="jobs">Jobs + Industry Focus</option>
+              <option value="environment">Environment + Climate Focus</option>
+              <option value="transport">Transport + Urban Mobility Focus</option>
+              <option value="digital">Digital Governance Focus</option>
+              <option value="antiCorruption">Anti-Corruption + Transparency Focus</option>
+              <option value="nationalParty">National Party Style</option>
+              <option value="regionalParty">Regional Party Style</option>
+              <option value="independent">Independent Candidate Style</option>
+              <option value="studentLeader">Student/Youth Leader Style</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="candidateApplyTemplateBtn">Apply</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="candidateLoadLastBtn">Use Last Candidate Data</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="candidateSaveDraftBtn">Save Draft</button>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="candidateName">Candidate Name *</label>
           <input type="text" id="candidateName" class="form-input" placeholder="Enter candidate name" required>
@@ -151,6 +404,41 @@
         </div>
 
         <div class="form-group">
+          <label for="candidateDob">Date of Birth</label>
+          <input type="date" id="candidateDob" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="candidateConstituency">Representing Area / Constituency</label>
+          <input type="text" id="candidateConstituency" class="form-input" placeholder="Enter constituency or area">
+        </div>
+
+        <div class="form-group">
+          <label for="candidateDetails">Candidate Details</label>
+          <textarea id="candidateDetails" class="form-input" rows="3" placeholder="Short bio or details"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="candidateCriminalCases">Number of Criminal Cases</label>
+          <input type="number" id="candidateCriminalCases" class="form-input" min="0" value="0">
+        </div>
+
+        <div class="form-group">
+          <label for="candidateWorkDone">Work Done</label>
+          <textarea id="candidateWorkDone" class="form-input" rows="3" placeholder="Past work or achievements"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="candidateAgenda">Political Agenda</label>
+          <textarea id="candidateAgenda" class="form-input" rows="3" placeholder="Key agenda points"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="candidateAssets">Assets / Properties</label>
+          <textarea id="candidateAssets" class="form-input" rows="3" placeholder="Declared assets, properties, or overview"></textarea>
+        </div>
+
+        <div class="form-group">
           <label for="candidateImage">Candidate Image *</label>
           <input type="file" id="candidateImage" class="form-input" accept="image/*" required>
           <p style="font-size: 12px; color: #6b7280; margin-top: 5px;">
@@ -159,18 +447,13 @@
         </div>
 
         <div style="display: flex; gap: 10px;">
-          <button type="submit" class="btn btn-success" id="submitCandidateBtn" style="flex: 1;">
-            ✅ Add Candidate
-          </button>
-          <button type="button" class="btn btn-secondary" id="cancelAddBtn" style="flex: 1;">
-            ❌ Cancel
-          </button>
+          <button type="submit" class="btn btn-success" id="submitCandidateBtn" style="flex: 1;">Add Candidate</button>
+          <button type="button" class="btn btn-secondary" id="cancelAddBtn" style="flex: 1;">Cancel</button>
         </div>
       </form>
     </div>
   </div>
-
-  <!-- Loading Modal -->
+<!-- Loading Modal -->
   <div id="loadingModal" class="modal">
     <div class="modal-content text-center" style="max-width: 400px;">
       <div class="spinner" style="margin: 30px auto;"></div>
@@ -197,3 +480,4 @@
   </script>
 </body>
 </html>
+

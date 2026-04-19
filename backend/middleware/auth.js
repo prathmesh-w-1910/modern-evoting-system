@@ -53,6 +53,13 @@ const authenticateUser = async (req, res, next) => {
         message: 'Please verify your account with OTP first' 
       });
     }
+
+    if (!user.isApproved) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account is pending admin approval'
+      });
+    }
     
     req.user = user;
     next();
@@ -96,8 +103,28 @@ const authenticateAdmin = async (req, res, next) => {
   }
 };
 
+// Role-based authorization for admins
+const authorizeAdminRoles = (...allowedRoles) => (req, res, next) => {
+  if (!req.admin) {
+    return res.status(401).json({
+      success: false,
+      message: 'Admin authentication required'
+    });
+  }
+
+  if (!allowedRoles.includes(req.admin.role)) {
+    return res.status(403).json({
+      success: false,
+      message: 'Insufficient permissions'
+    });
+  }
+
+  next();
+};
+
 module.exports = {
   verifyToken,
   authenticateUser,
-  authenticateAdmin
+  authenticateAdmin,
+  authorizeAdminRoles
 };

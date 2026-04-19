@@ -2,6 +2,7 @@
 const API_URL = 'http://localhost:5000/api';
 
 let resultsChart = null;
+let turnoutChart = null;
 
 // Show alert message
 function showAlert(message, type = 'info') {
@@ -25,6 +26,8 @@ async function initResults() {
   try {
     await checkElectionStatus();
     await loadResults();
+    await loadNotaAnalytics();
+    await loadTurnoutTimeline();
   } catch (error) {
     console.error('Results initialization error:', error);
     showAlert('Failed to load results. Please refresh the page.', 'error');
@@ -87,6 +90,70 @@ async function loadResults() {
   } catch (error) {
     console.error('Load results error:', error);
     showAlert('Failed to load results.', 'error');
+  }
+}
+
+// Load Turnout Timeline
+async function loadTurnoutTimeline() {
+  try {
+    const response = await fetch(`${API_URL}/voting/turnout-timeline`);
+    const data = await response.json();
+
+    if (!data.success) return;
+
+    const ctx = document.getElementById('turnoutChart');
+    if (!ctx) return;
+
+    if (turnoutChart) {
+      turnoutChart.destroy();
+    }
+
+    turnoutChart = new Chart(ctx.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: data.data.labels,
+        datasets: [{
+          label: 'Votes',
+          data: data.data.counts,
+          borderColor: 'rgba(16, 185, 129, 1)',
+          backgroundColor: 'rgba(16, 185, 129, 0.15)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+  } catch (error) {
+    console.error('Load turnout timeline error:', error);
+  }
+}
+// Load NOTA Analytics
+async function loadNotaAnalytics() {
+  try {
+    const response = await fetch(`${API_URL}/voting/nota-analytics`);
+    const data = await response.json();
+
+    const notaVotesEl = document.getElementById('notaVotes');
+    const notaShareEl = document.getElementById('notaShare');
+    if (!notaVotesEl || !notaShareEl) return;
+
+    if (data.success) {
+      notaVotesEl.textContent = data.data.notaVotes;
+      notaShareEl.textContent = `${data.data.notaPercent}%`;
+    }
+  } catch (error) {
+    console.error('Load NOTA analytics error:', error);
   }
 }
 
